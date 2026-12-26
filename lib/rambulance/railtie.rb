@@ -11,7 +11,9 @@ module Rambulance
             begin
               ActiveSupport::Dependencies.load_missing_constant(Object, :ExceptionsApp)
               ::ExceptionsApp.call(env)
-            rescue NameError
+            rescue NameError => e
+              raise unless e.name == :ExceptionsApp
+
               require "rambulance/exceptions_app" if !defined?(::Rambulance::ExceptionsApp)
               ::Rambulance::ExceptionsApp.call(env)
             end
@@ -20,7 +22,9 @@ module Rambulance
           ->(env) {
             begin
               ::ExceptionsApp.call(env)
-            rescue NameError
+            rescue NameError => e
+              raise unless e.name == :ExceptionsApp
+
               require "rambulance/exceptions_app" if !defined?(::Rambulance::ExceptionsApp)
               ::Rambulance::ExceptionsApp.call(env)
             end
